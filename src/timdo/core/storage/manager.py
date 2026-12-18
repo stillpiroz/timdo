@@ -21,4 +21,7 @@ def load() -> list:
         data = csv.DictReader(file)
         todos = list(data)
 
+    for todo in todos:
+        todo['id'] = int(todo['id'])
+
     return todos
