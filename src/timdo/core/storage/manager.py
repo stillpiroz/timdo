@@ -14,14 +14,11 @@ def save(todo_list: list) -> None:
         writer.writerows(todo_list)
 
 
-def load() -> list():
-    todos = []
-
+def load() -> list:
     todo_file = get_todo_file_path()
 
     with open(todo_file, 'r') as file:
         data = csv.DictReader(file)
+        todos = list(data)
 
-        for row in data:
-            todos.append(row)
-    return(todos)
+    return todos

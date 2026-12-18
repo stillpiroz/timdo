@@ -1,6 +1,6 @@
 import csv
 
-from timdo.core.storage.manager import save, load
+from timdo.core.storage.manager import load, save
 
 
 def test_save(tmp_path, monkeypatch):

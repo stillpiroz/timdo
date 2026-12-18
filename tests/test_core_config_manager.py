@@ -8,6 +8,7 @@ def test_get_default_priority():
 
     assert default_priority in VALID_PRIORITIES
 
+
 def test_set_default_priority():
     ins = DefaultPriority()
     

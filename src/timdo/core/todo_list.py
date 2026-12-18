@@ -20,7 +20,6 @@ class ToDoList:
         return id
 
     def add(self, todo: dict) -> None:
-
         if not todo.get('priority'):
             ins = DefaultPriority()
             default_priority = ins.get()
