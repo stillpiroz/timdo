@@ -11,13 +11,17 @@ def test_save(tmp_path, monkeypatch):
     )
 
     todos = [
-        {"id": "1", "name": "Python", "desc": "Study", "priority": "high"},
+        {"id": 1, "name": "Python", "desc": "Study", "priority": "high"},
     ]
 
     save(todos)
 
     with open(todo_file, newline="") as file:
-        assert list(csv.DictReader(file)) == todos
+        result = list(csv.DictReader(file))
+
+    result[0]["id"] = int(result[0]["id"])
+
+    assert result == todos
 
 
 def test_load(tmp_path, monkeypatch):
@@ -28,7 +32,7 @@ def test_load(tmp_path, monkeypatch):
     )
 
     todos = [
-        {"id": "1", "name": "Python", "desc": "Study", "priority": "high"},
+        {"id": 1, "name": "Python", "desc": "Study", "priority": "high"},
     ]
 
     with open(todo_file, "w", newline="") as file:
