@@ -4,7 +4,7 @@ from timdo.core import api
 def test_save(monkeypatch):
     saved = []
 
-    monkeypatch.setattr(api, "storage_load", lambda: [])
+    monkeypatch.setattr(api, "storage_load", list)
     monkeypatch.setattr(
         api,
         "storage_save",

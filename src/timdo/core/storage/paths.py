@@ -2,6 +2,7 @@ from pathlib import Path
 
 from platformdirs import user_data_dir
 
+
 def make_csv_file():
     data_dir = Path(user_data_dir("timdo", "stillpiroz"))
     data_dir.mkdir(parents=True, exist_ok=True)

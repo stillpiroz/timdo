@@ -1,5 +1,5 @@
-from timdo.core.storage.manager import save as storage_save
 from timdo.core.storage.manager import load as storage_load
+from timdo.core.storage.manager import save as storage_save
 from timdo.core.todo_list import ToDoList
 
 

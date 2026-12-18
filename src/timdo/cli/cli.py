@@ -1,7 +1,6 @@
 import argparse
 
-from timdo.core.api import save, load, remove
-
+from timdo.core.api import load, remove, save
 
 parser = argparse.ArgumentParser(prog="timdo")
 
@@ -27,13 +26,13 @@ def add_todo(args) -> None:
         print("Enter todo title (type 'cancel' to cancel)")
         title = input("Title: ")
 
-    print(f"\nEnter todo description (press Enter to skip)")
+    print("\nEnter todo description (press Enter to skip)")
     desc = input("Desc: ")
     if desc.strip() == "":
         desc = None
     
-    print(f"\nHow important is this todo? (Options: low, medium, high, veryhigh)")
-    print(f"\nPress Enter to use the default value.\n")
+    print("\nHow important is this todo? (Options: low, medium, high, veryhigh)")
+    print("\nPress Enter to use the default value.\n")
     
     priority = input("Priority: ")
 
@@ -41,8 +40,8 @@ def add_todo(args) -> None:
         priority = None
     elif priority not in ('low', 'medium', 'high', 'veryhigh'):
         while priority not in ('low', 'medium', 'high', 'veryhigh'):
-            print(ANSI.red(f"\nError: Invalid value. Please enter one of the valid options."))
-            print(f"Valid values: low, medium, high, veryhigh\n")
+            print(ANSI.red("\nError: Invalid value. Please enter one of the valid options."))
+            print("Valid values: low, medium, high, veryhigh\n")
             priority = input("Priority: ")
 
     if priority is None:
