@@ -15,9 +15,9 @@ class ToDoList:
         for todo in self.list:
             num_set.add(todo['id'])
 
-        id = next(filterfalse(num_set.__contains__, count(1)))
+        todo_id = next(filterfalse(num_set.__contains__, count(1)))
 
-        return id
+        return todo_id
 
     def add(self, todo: dict) -> None:
         if not todo.get('priority'):
@@ -25,10 +25,12 @@ class ToDoList:
             default_priority = ins.get()
             todo['priority'] = default_priority
 
-        id = self._get_id()
-        todo = {"id": id, **todo}
+        todo_id = self._get_id()
+        todo = {"id": todo_id, **todo}
         self.list.append(todo)
 
+        return todo
+ 
     def remove(self, todo_id: int) -> None:
         for num, todo in enumerate(self.list):
             if todo['id'] == todo_id:
